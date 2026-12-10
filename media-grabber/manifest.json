@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Media Grabber",
+  "version": "1.3",
+  "description": "Scan the current page for images, videos and audio (including network-loaded video), then download the ones you select.",
+  "permissions": ["activeTab", "scripting", "downloads", "webRequest", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Media Grabber" }
+}
