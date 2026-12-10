@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <strong>Media Grabber</strong>
+    <span id="host" class="muted"></span>
+  </div>
+  <div class="spacer"></div>
+  <button id="rescan" class="icon" title="Rescan page" aria-label="Rescan page">↻</button>
+  <button id="gear" class="icon" title="Settings" aria-label="Settings">⚙</button>
+</header>
+
+<section id="settings" hidden>
+  <label>Save into folder
+    <input id="folder" type="text" spellcheck="false" placeholder="MediaGrabber">
+  </label>
+  <label>Convert images to
+    <select id="convert">
+      <option value="none">Keep original format</option>
+      <option value="png">PNG</option>
+      <option value="jpeg">JPG</option>
+    </select>
+  </label>
+  <button id="openfolder">Open downloads folder</button>
+</section>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Search by name or format (e.g. webp)" aria-label="Search">
+  <select id="sort" title="Sort" aria-label="Sort">
+    <option value="order">Detected order</option>
+    <option value="size">Largest first</option>
+    <option value="type">By type</option>
+    <option value="name">By name</option>
+  </select>
+  <select id="minsize" title="Hide small images" aria-label="Minimum image size">
+    <option value="0">Any size</option>
+    <option value="100">≥ 100 px</option>
+    <option value="300">≥ 300 px</option>
+    <option value="600">≥ 600 px</option>
+    <option value="1000">≥ 1000 px</option>
+  </select>
+  <div class="seg" id="density" role="group" aria-label="Thumbnail size">
+    <button data-d="s" title="Small">S</button><button data-d="m" title="Medium">M</button><button data-d="l" title="Large">L</button>
+  </div>
+</div>
+<div id="chips" class="chips" role="tablist"></div>
+
+<main id="grid" class="grid d-m" tabindex="-1"></main>
+<div id="empty" class="empty" hidden></div>
+
+<div id="tasks" class="tasks" hidden></div>
+
+<footer>
+  <div id="selinfo" class="muted">Nothing selected</div>
+  <div class="spacer"></div>
+  <button id="all">Select all</button>
+  <button id="none">Clear</button>
+  <button id="copy">Copy URLs</button>
+  <button id="dl" class="primary" disabled>Download</button>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+<div id="preview" class="preview" hidden>
+  <button id="closepreview" class="icon" aria-label="Close preview">✕</button>
+  <div id="previewbody"></div>
+</div>
+
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
