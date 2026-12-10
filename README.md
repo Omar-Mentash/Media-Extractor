@@ -1,4 +1,4 @@
-# Media Grabber
+# Media Extractor
 
 A Chrome/Edge/Brave extension (Manifest V3) that finds the images, videos and audio on the current page and lets you download the ones you pick. Videos that load as separate video and audio files, or as many small pieces, are merged into one file.
 
